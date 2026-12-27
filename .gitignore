@@ -81,4 +81,5 @@ python/资料/往年题/救命稻草.pdf
 prompt-optimizer/archive/
 prompt-optimizer/raw/
 prompt-optimizer/samples/
+prompt-optimizer/live_notes.md
 prompt-optimizer/**/*.jsonl

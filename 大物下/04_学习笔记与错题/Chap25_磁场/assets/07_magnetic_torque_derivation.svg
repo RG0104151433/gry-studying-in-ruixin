@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="880" height="370" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<rect width="880" height="370" fill="#ffffff"/>
+<rect x="14" y="14" width="430" height="342" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="229" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">磁力矩推导与两夹角辨析（课件 P34–35，俯视图）</text>
+<line x1="44.0" y1="94.0" x2="410.4" y2="94.0" stroke="#2563eb" stroke-width="1.4"/><polygon points="416.0,94.0 408.0,96.5 408.0,91.5" fill="#2563eb"/>
+<line x1="44.0" y1="150.0" x2="410.4" y2="150.0" stroke="#2563eb" stroke-width="1.4"/><polygon points="416.0,150.0 408.0,152.5 408.0,147.5" fill="#2563eb"/>
+<line x1="44.0" y1="206.0" x2="410.4" y2="206.0" stroke="#2563eb" stroke-width="1.4"/><polygon points="416.0,206.0 408.0,208.5 408.0,203.5" fill="#2563eb"/>
+<line x1="44.0" y1="262.0" x2="410.4" y2="262.0" stroke="#2563eb" stroke-width="1.4"/><polygon points="416.0,262.0 408.0,264.5 408.0,259.5" fill="#2563eb"/>
+<text x="422" y="154" font-size="14" font-weight="700" font-style="italic" fill="#2563eb">B</text>
+<line x1="166" y1="129" x2="282" y2="227" stroke="#0f172a" stroke-width="5"/>
+<circle cx="224" cy="178" r="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+<text x="196" y="218" font-size="11" font-weight="700" fill="#a16207">转轴 O</text>
+<circle cx="166" cy="129" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><circle cx="166" cy="129" r="3" fill="#0f172a"/>
+<text x="140" y="134" font-size="12" font-weight="700" fill="#0f172a">I ⊙</text>
+<line x1="166.0" y1="120.0" x2="166.0" y2="69.0" stroke="#dc2626" stroke-width="2.8"/><polygon points="166.0,62.0 169.5,72.0 162.5,72.0" fill="#dc2626"/>
+<text x="174" y="76" font-size="13" font-weight="700" fill="#dc2626">F₁ = IBa</text>
+<g transform="translate(282,227)"><circle r="9" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><line x1="-5" y1="-5" x2="5" y2="5" stroke="#0f172a" stroke-width="2"/><line x1="5" y1="-5" x2="-5" y2="5" stroke="#0f172a" stroke-width="2"/></g>
+<text x="296" y="232" font-size="12" font-weight="700" fill="#0f172a">I ⊗</text>
+<line x1="282.0" y1="236.0" x2="282.0" y2="287.0" stroke="#dc2626" stroke-width="2.8"/><polygon points="282.0,294.0 278.5,284.0 285.5,284.0" fill="#dc2626"/>
+<text x="290" y="288" font-size="13" font-weight="700" fill="#dc2626">F₂ = IBa</text>
+<line x1="166" y1="129" x2="166" y2="178" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="3,3"/>
+<line x1="166" y1="178" x2="224" y2="178" stroke="#dc2626" stroke-width="1.8"/>
+<text x="144" y="194" font-size="11" font-weight="700" fill="#dc2626">(b/2)cosφ</text>
+<line x1="224.0" y1="178.0" x2="279.5" y2="112.3" stroke="#15803d" stroke-width="3.0"/><polygon points="284.0,107.0 280.2,116.9 274.9,112.4" fill="#15803d"/>
+<text x="288" y="106" font-size="14" font-weight="700" fill="#15803d">p_m (μ = N I A n̂)</text>
+<line x1="224" y1="178" x2="328" y2="178" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+<path d="M 272 178 A 48 48 0 0 0 255 141" fill="none" stroke="#15803d" stroke-width="1.8"/>
+<text x="276" y="164" font-size="13" font-weight="700" fill="#15803d">θ</text>
+<path d="M 268 178 A 44 44 0 0 1 258 206" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+<text x="272" y="198" font-size="13" font-weight="700" fill="#ea580c">φ</text>
+<rect x="28" y="302" width="402" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="229" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">τ = 2·(IBa)·(b/2)cosφ = IBA cosφ = IBA sinθ = |p_m × B|</text>
+<text x="229" y="338" text-anchor="middle" font-size="11" fill="#dc2626">必分清：θ = ∠(法向 p_m, B)，φ = ∠(线圈平面, B)，θ + φ = 90°</text>
+<rect x="458" y="14" width="408" height="164" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="662" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">三类关键位形（课件 P37 &amp; P44）</text>
+<line x1="510" y1="54" x2="510" y2="112" stroke="#0f172a" stroke-width="3.5"/>
+<line x1="474.0" y1="83.0" x2="553.1" y2="83.0" stroke="#2563eb" stroke-width="1.4"/><polygon points="558.0,83.0 551.0,85.5 551.0,80.5" fill="#2563eb"/>
+<line x1="510.0" y1="83.0" x2="541.7" y2="83.0" stroke="#15803d" stroke-width="2.8"/><polygon points="548.0,83.0 539.0,86.0 539.0,80.0" fill="#15803d"/>
+<text x="518" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">θ = 0°（稳定平衡）</text>
+<text x="518" y="150" text-anchor="middle" font-size="11" fill="#334155">τ = 0，U_min = -p_m B</text>
+<line x1="632" y1="98" x2="692" y2="98" stroke="#0f172a" stroke-width="3.5"/>
+<line x1="620.0" y1="98.0" x2="701.1" y2="98.0" stroke="#2563eb" stroke-width="1.4"/><polygon points="706.0,98.0 699.0,100.5 699.0,95.5" fill="#2563eb"/>
+<line x1="662.0" y1="98.0" x2="662.0" y2="60.3" stroke="#15803d" stroke-width="2.8"/><polygon points="662.0,54.0 665.0,63.0 659.0,63.0" fill="#15803d"/>
+<text x="662" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">θ = 90°（力矩最大）</text>
+<text x="662" y="150" text-anchor="middle" font-size="11" fill="#334155">τ_max = p_m B，U = 0</text>
+<line x1="806" y1="54" x2="806" y2="112" stroke="#0f172a" stroke-width="3.5"/>
+<line x1="770.0" y1="83.0" x2="841.1" y2="83.0" stroke="#2563eb" stroke-width="1.4"/><polygon points="846.0,83.0 839.0,85.5 839.0,80.5" fill="#2563eb"/>
+<line x1="806.0" y1="83.0" x2="774.3" y2="83.0" stroke="#15803d" stroke-width="2.8"/><polygon points="768.0,83.0 777.0,80.0 777.0,86.0" fill="#15803d"/>
+<text x="802" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">θ = 180°（不稳定）</text>
+<text x="802" y="150" text-anchor="middle" font-size="11" fill="#334155">τ = 0，U_max = +p_m B</text>
+<rect x="458" y="190" width="408" height="166" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="662" y="212" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">力偶特性应用：圆环掀翻临界电流（课件 P40）</text>
+<line x1="484" y1="312" x2="684" y2="312" stroke="#475569" stroke-width="2"/>
+<line x1="512" y1="308" x2="652" y2="308" stroke="#0f172a" stroke-width="4.5"/>
+<polygon points="652,312 645,324 659,324" fill="#ea580c"/>
+<text x="652" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">支点 P</text>
+<line x1="582.0" y1="308.0" x2="582.0" y2="246.3" stroke="#15803d" stroke-width="2.8"/><polygon points="582.0,240.0 585.0,249.0 579.0,249.0" fill="#15803d"/>
+<text x="590" y="250" font-size="13" font-weight="700" fill="#15803d">p_m</text>
+<line x1="582.0" y1="266.0" x2="662.4" y2="266.0" stroke="#2563eb" stroke-width="2.2"/><polygon points="668.0,266.0 660.0,268.5 660.0,263.5" fill="#2563eb"/>
+<text x="672" y="270" font-size="13" font-weight="700" font-style="italic" fill="#2563eb">B</text>
+<line x1="582.0" y1="308.0" x2="582.0" y2="342.4" stroke="#dc2626" stroke-width="2.4"/><polygon points="582.0,348.0 579.5,340.0 584.5,340.0" fill="#dc2626"/>
+<text x="556" y="346" font-size="12" font-weight="700" fill="#dc2626">mg</text>
+<text x="616" y="302" text-anchor="middle" font-size="11" fill="#475569">力臂 R</text>
+<rect x="702" y="226" width="150" height="114" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="777" y="248" text-anchor="middle" font-size="11" fill="#334155">纯力偶对任意轴</text>
+<text x="777" y="264" text-anchor="middle" font-size="11" fill="#334155">力矩完全相同：</text>
+<text x="777" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">M_m = I π R² B</text>
+<text x="777" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">M_g = m g R</text>
+<text x="777" y="328" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">⇒ I = mg / (πRB)</text>
+</svg>

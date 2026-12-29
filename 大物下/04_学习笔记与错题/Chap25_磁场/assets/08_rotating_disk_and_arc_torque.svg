@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<rect width="880" height="340" fill="#ffffff"/>
+<rect x="14" y="14" width="420" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="224" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">旋转带电圆盘微元圆环积分模型（Quiz 4 &amp; 真题 P3）</text>
+<circle cx="164" cy="168" r="82" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+<circle cx="164" cy="168" r="54" fill="none" stroke="#ea580c" stroke-width="10" opacity="0.75"/>
+<circle cx="164" cy="168" r="3" fill="#0f172a"/>
+<text x="150" y="182" font-size="12" font-weight="700" fill="#0f172a">O</text>
+<line x1="164.0" y1="168.0" x2="202.2" y2="137.1" stroke="#ea580c" stroke-width="1.8"/><polygon points="206.0,134.0 202.1,140.3 199.0,136.5" fill="#ea580c"/>
+<text x="184" y="146" font-size="12" font-weight="700" fill="#ea580c">r</text>
+<text x="222" y="128" font-size="11" font-weight="700" fill="#ea580c">宽 dr</text>
+<line x1="164.0" y1="168.0" x2="111.4" y2="222.5" stroke="#0284c7" stroke-width="1.6"/><polygon points="108.0,226.0 111.1,219.2 114.7,222.7" fill="#0284c7"/>
+<text x="128" y="198" font-size="12" font-weight="700" font-style="italic" fill="#0284c7">R</text>
+<path d="M 192 72 A 96 96 0 0 1 248 112" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="238.0" y1="98.0" x2="246.6" y2="109.5" stroke="#0f172a" stroke-width="2.2"/><polygon points="250.0,114.0 243.2,109.1 247.2,106.1" fill="#0f172a"/>
+<text x="234" y="84" font-size="14" font-weight="700" font-style="italic" fill="#0f172a">ω</text>
+<line x1="54.0" y1="168.0" x2="260.4" y2="168.0" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3"/><polygon points="266.0,168.0 258.0,170.5 258.0,165.5" fill="#2563eb"/>
+<text x="256" y="158" font-size="14" font-weight="700" font-style="italic" fill="#2563eb">B</text>
+<rect x="280" y="64" width="142" height="190" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="351" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">四步微元积分链</text>
+<text x="290" y="108" font-size="11" fill="#334155">① 环元电荷：</text>
+<text x="296" y="125" font-size="11" font-weight="700" fill="#ea580c">dq = σ·2πr dr</text>
+<text x="290" y="148" font-size="11" fill="#334155">② 等效微电流：</text>
+<text x="296" y="165" font-size="11" font-weight="700" fill="#0f172a">dI = dq / T = ωσr dr</text>
+<text x="290" y="188" font-size="11" fill="#334155">③ 微磁矩（面积 πr²）：</text>
+<text x="296" y="205" font-size="11" font-weight="700" fill="#15803d">dp_m = πr² dI</text>
+<text x="290" y="228" font-size="11" fill="#334155">④ 积分 + 方向：</text>
+<text x="296" y="245" font-size="11" font-weight="700" fill="#15803d">p_m = ∫₀ᴿ dp_m</text>
+<text x="224" y="294" text-anchor="middle" font-size="12" fill="#334155">顺时针旋转（q &gt; 0）⇒ p_m 垂直向里 ⊗；B 向右 ⇒ τ = p_m×B 向下</text>
+<rect x="448" y="14" width="418" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="657" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">1/4 圆弧绕 z 轴力矩：补闭合回路法（课件 P38–39）</text>
+<line x1="554.0" y1="198.0" x2="554.0" y2="67.6" stroke="#475569" stroke-width="1.6"/><polygon points="554.0,62.0 556.5,70.0 551.5,70.0" fill="#475569"/>
+<line x1="554.0" y1="198.0" x2="684.4" y2="198.0" stroke="#475569" stroke-width="1.6"/><polygon points="690.0,198.0 682.0,200.5 682.0,195.5" fill="#475569"/>
+<line x1="554.0" y1="198.0" x2="492.0" y2="260.0" stroke="#475569" stroke-width="1.6"/><polygon points="488.0,264.0 491.9,256.6 495.4,260.1" fill="#475569"/>
+<text x="562" y="72" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">z</text>
+<text x="684" y="216" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">y</text>
+<text x="474" y="274" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">x</text>
+<text x="538" y="196" font-size="12" font-weight="700" fill="#0f172a">O</text>
+<line x1="610.0" y1="84.0" x2="681.7" y2="84.0" stroke="#2563eb" stroke-width="2.6"/><polygon points="688.0,84.0 679.0,87.0 679.0,81.0" fill="#2563eb"/>
+<text x="694" y="88" font-size="14" font-weight="700" font-style="italic" fill="#2563eb">B₀ (ŷ)</text>
+<circle cx="554" cy="102" r="3.5" fill="#0f172a"/>
+<text x="538" y="106" font-size="13" font-weight="700" fill="#0f172a">A</text>
+<circle cx="610" cy="240" r="3.5" fill="#0f172a"/>
+<text x="618" y="252" font-size="13" font-weight="700" fill="#0f172a">B</text>
+<path d="M 554 102 Q 626 146 610 240" fill="none" stroke="#0f172a" stroke-width="3.2"/>
+<line x1="602.0" y1="160.0" x2="607.7" y2="172.9" stroke="#0f172a" stroke-width="2.4"/><polygon points="610.0,178.0 604.5,171.7 609.0,169.7" fill="#0f172a"/>
+<text x="620" y="166" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">I</text>
+<line x1="610.0" y1="240.0" x2="562.5" y2="204.4" stroke="#7e22ce" stroke-width="2.2" stroke-dasharray="5,3"/><polygon points="558.0,201.0 565.9,203.8 562.9,207.8" fill="#7e22ce"/>
+<line x1="554.0" y1="198.0" x2="554.0" y2="111.6" stroke="#7e22ce" stroke-width="2.2" stroke-dasharray="5,3"/><polygon points="554.0,106.0 556.5,114.0 551.5,114.0" fill="#7e22ce"/>
+<text x="540" y="152" font-size="11" font-weight="700" fill="#7e22ce">OA</text>
+<text x="568" y="236" font-size="11" font-weight="700" fill="#7e22ce">BO</text>
+<text x="542" y="236" font-size="12" font-weight="700" fill="#334155">θ</text>
+<rect x="700" y="114" width="154" height="190" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="777" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">为何 M_OA = M_BO = 0？</text>
+<text x="708" y="160" font-size="11" font-weight="700" fill="#7e22ce">• 辅助段 OA：</text>
+<text x="712" y="176" font-size="11" fill="#334155">就在 z 轴上，力臂 = 0</text>
+<text x="708" y="200" font-size="11" font-weight="700" fill="#7e22ce">• 辅助段 BO：</text>
+<text x="712" y="216" font-size="11" fill="#334155">F_BO 平行于 z 轴，</text>
+<text x="712" y="232" font-size="11" fill="#334155">绕 z 轴力矩恒为 0</text>
+<text x="708" y="258" font-size="11" font-weight="700" fill="#15803d">⇒ 仅需算闭合扇形：</text>
+<text x="712" y="278" font-size="11" font-weight="700" fill="#0f172a">M_AB = M_ABOA</text>
+<text x="712" y="296" font-size="11" font-weight="700" fill="#dc2626">= -I S B₀ cosθ k̂</text>
+<text x="576" y="308" text-anchor="middle" font-size="11" fill="#475569">扇形面积 S = πR²/4，法向 n̂ 与 B₀ 夹角 φ = π/2 - θ</text>
+</svg>

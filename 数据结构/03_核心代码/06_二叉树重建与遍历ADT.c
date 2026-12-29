@@ -34,20 +34,56 @@
 
 BiNode *build_from_pre_in(const int *pre, const int *in, int n) {
     /* TODO: 根据 pre[0..n-1] 与 in[0..n-1] 递归重建二叉树（n <= 0 返回 NULL） */
-    return NULL;
+    if (n == 0) return NULL;
+    BiNode* root = (BiNode *)malloc(sizeof(BiNode));
+    root->data = pre[0];
+    int div = 0;
+    for (int i = 0; i < n; i++) {
+        if (in[i] == pre[0]) {
+            div = i;
+        }
+    }
+    // root->left = build_from_pre_in(); // 现在忘了如何把这一段切下来传递了怎么办
+    // root->right = build_from_pre_in(); //这里也是
+    root->left = build_from_pre_in(pre + 1, in, div);
+    root->right = build_from_pre_in(pre + 1 + div, in + div + 1, n - 1 - div);
+    return root;
 }
 
 int tree_height(const BiNode *root) {
     /* TODO: 后序递归求树高（空树返回 -1，叶子返回 0） */
-    return -1;
+    if (root == NULL) return -1;
+    int h_l = tree_height(root->left);
+    int h_r = tree_height(root->right);
+    return 1 + (h_l > h_r ? h_l : h_r);
 }
 
 int count_leaves(const BiNode *root) {
     /* TODO: 统计叶子节点数量（空树返回 0） */
-    return 0;
+    if (root == NULL) return 0;
+    if (root->left == NULL && root->right == NULL) return 1;
+    int n_l = count_leaves(root->left);
+    int n_r = count_leaves(root->right);
+    return n_l + n_r;
 }
 
 int iter_inorder(const BiNode *root, int *out) {
     /* TODO: 显式指针栈非递归中序遍历，结果写入 out[] 并返回写入个数 */
-    return 0;
+    int top = -1;
+    int pos = -1;
+    const BiNode* stk[1000];
+    if (root == NULL) return 0;
+    const BiNode* cur = root;
+    while (cur != NULL || top >= 0) {
+        while (cur != NULL) {
+            stk[++top] = cur;
+            cur = cur->left;
+        }
+        // out[++pos] = cur->data;
+        cur = stk[top--];
+        out[++pos] = cur->data;
+        cur = cur->right;
+    }
+    // return pos; 这里会导致差一个
+    return pos + 1;
 }

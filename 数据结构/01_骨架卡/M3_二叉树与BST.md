@@ -8,13 +8,13 @@
 ## 0. PPT 原文覆盖校验表（`041-tree.pptx` §1–§3 共 69 页零遗漏）
 | 课件章节 | 页码范围 | 核心知识点（英文原词） | 在本卡中的位置 |
 | --- | --- | --- | --- |
-| §1 Preliminaries | p.3–16 | Tree definition ($N$ nodes $\implies N-1$ edges), Root, Subtree, Degree of node/tree, Child/Parent/Siblings, Leaf (terminal) vs Internal node, Path & Length, Depth (`root=0`), Height (`leaf=0`, `empty=-1`), Ancestors/Descendants, DOM/DNS intuitions | §1, §2, §4 |
-| §1 Implementation | p.17–19 | Multi-link, Generic List `(A,(B,...))`, **Parent Representation** (`parent` array), **FirstChild-NextSibling Representation** | §3A |
-| §1 Traversals | p.20–32 | **Breadth-First Traversal** (Queue, $\Theta(N)$), **Backtracking & Depth-First Traversal** (Pre-order vs Post-order), Directory Listing (`Pre-order`, pass `depth+1`), Computing Directory Size (`Post-order`, return sum) | §3B |
-| §2 Binary Trees | p.33–40 | Binary Tree definition & ADT, **General Tree $\to$ Binary Tree** (Left-Child Right-Sibling), BT properties ($\le 2^{i-1}$ on level $i$, $\le 2^{k+1}-1$ of depth $k$, **$n_0 = n_2 + 1$** proof), **Full BT vs Complete BT**, **Array Implementation** (1-based `i/2`, `2i`, `2i+1`), Linked List Implementation | §2, §3C |
-| §2 Expression & Traversals | p.41–46 | **Expression Trees (Syntax Trees)** built from Postfix via Stack ($T_1$ right, $T_2$ left), Recursive & **Iterative In-order (`goL` + Stack)**, Count/Height (`Post-order`) vs Depth (`Pre-order`), Pre/In/Post traversal reconstruction | §3D, §3E |
-| §2 Threaded Binary Trees | p.47–55 | $2n$ links $\implies n+1$ NULL links, **In-order Threaded BT** (`ltag`/`rtag`: `1`=thread, `0`=child), `InThread` / `CreateThread`, `successor` / `predecessor`, `Inorder` without stack, `insert_right` | §3F |
-| §3 Binary Search Trees | p.56–69 | **BST definition** (distinct keys, **entire left subtree < root < entire right subtree**), ADT, `Find` (recursive tail-recursion & iterative, $O(d)$), `FindMin` / `FindMax`, `Insert` ($O(d)$), **`Delete`** (Leaf / Degree-1 / Degree-2 via `FindMin(Right)` or `FindMax(Left)` + `DeleteMin`), **Lazy Deletion**, **Average-Case Analysis** ($h=2, \text{ASL}=2.4$ vs skewed $h=6, \text{ASL}=4$) | §3G, §4 |
+| §1 Preliminaries（预备知识） | p.3–16 | Tree definition ($N$ nodes $\implies N-1$ edges), Root, Subtree, Degree of node/tree, Child/Parent/Siblings, Leaf (terminal) vs Internal node, Path & Length, Depth (`root=0`), Height (`leaf=0`, `empty=-1`), Ancestors/Descendants, DOM/DNS intuitions | §1, §2.1, §2.2, §4 |
+| §1 Implementation（树的存储实现） | p.17–19 | Multi-link, Generic List `(A,(B,...))`, **Parent Representation** (`parent` array), **FirstChild-NextSibling Representation** | §2.2, §3A |
+| §1 Traversals（树的遍历） | p.20–32 | **Breadth-First Traversal** (Queue, $\Theta(N)$), **Backtracking & Depth-First Traversal** (Pre-order vs Post-order), Directory Listing (`Pre-order`, pass `depth+1`), Computing Directory Size (`Post-order`, return sum) | §2.2, §3B |
+| §2 Binary Trees（二叉树） | p.33–40 | Binary Tree definition & ADT, **General Tree $\to$ Binary Tree** (Left-Child Right-Sibling), BT properties ($\le 2^{i-1}$ on level $i$, $\le 2^{k+1}-1$ of depth $k$, **$n_0 = n_2 + 1$** proof), **Full BT vs Complete BT**, **Array Implementation** (1-based `i/2`, `2i`, `2i+1`), Linked List Implementation | §2.1, §2.2, §3A, §3B |
+| §2 Expression & Traversals（表达式树与遍历） | p.41–46 | **Expression Trees (Syntax Trees)** built from Postfix via Stack ($T_1$ right, $T_2$ left), Recursive & **Iterative In-order (`goL` + Stack)**, Count/Height (`Post-order`) vs Depth (`Pre-order`), Pre/In/Post traversal reconstruction | §2.1, §2.2, §3B, §3C |
+| §2 Threaded Binary Trees（线索二叉树） | p.47–55 | $2n$ links $\implies n+1$ NULL links, **In-order Threaded BT** (`ltag`/`rtag`: `1`=thread, `0`=child), `InThread` / `CreateThread`, `successor` / `predecessor`, `Inorder` without stack, `insert_right` | §2.1, §2.2, §3D |
+| §3 Binary Search Trees（二叉搜索树） | p.56–69 | **BST definition** (distinct keys, **entire left subtree < root < entire right subtree**), ADT, `Find` (recursive tail-recursion & iterative, $O(d)$), `FindMin` / `FindMax`, `Insert` ($O(d)$), **`Delete`** (Leaf / Degree-1 / Degree-2 via `FindMin(Right)` or `FindMax(Left)` + `DeleteMin`), **Lazy Deletion**, **Average-Case Analysis** ($h=2, \text{ASL}=2.4$ vs skewed $h=6, \text{ASL}=4$) | §2.2, §3E, §4 |
 
 ---
 
@@ -50,11 +50,24 @@
    - **Post-order + In-order** $\implies$ **唯一确定**一棵二叉树；
    - **Pre-order + Post-order** $\implies$ **不能唯一确定**（无法区分单个孩子是左子树还是右子树！）。
    - **叶子相对次序不变定理**：任意二叉树的叶子节点在 Pre-order、In-order、Post-order 中的**相对出现顺序完全相同**。
-   - **3 节点不同形态二叉树种数**：卡特兰数 $C_n = \frac{1}{n+1}\binom{2n}{n}$（$n=3$ 时有 $C_3 = 5$ 种）。
+   - **$n$ 节点不同形态二叉树种数（卡特兰数通解）**：固定根后左子树分 $i$ 个、右子树分 $n-1-i$ 个，得 $C_n = \sum_{i=0}^{n-1} C_i C_{n-1-i} = \frac{1}{n+1}\binom{2n}{n}$（$C_0=1, C_1=1, C_2=2, C_3=5, C_4=14$，与合法出栈序列数完全同构）。
+   - **由先序+中序（或后序+中序）手算还原二叉树 3 步法**：① 先序第 1 个（或后序最后 1 个）定当前根；② 在中序里找到该根，切成左子树（$L$ 个）与右子树（$R$ 个）；③ 在先序/后序中按 $L$ 和 $R$ 的长度切分，递归左右子树。
+8. **`depth` / `height` / `ASL 比较次数` 一图锚定（课件 0-based 口径，绝不再差 1！）**：
+   ```text
+              A          depth=0   height=3   成功查找比较次数 = depth+1 = 1
+            /   \
+           B     C       depth=1   height=2/1 成功查找比较次数 = depth+1 = 2
+          / \     \
+         D   E     G     depth=2   height=0/1/0 比较次数 = 3
+            /
+           F             depth=3   height=0   比较次数 = 4
+   空子树 NULL:                    height=-1  (使得 height(leaf)=max(-1,-1)+1=0 成立！)
+   ```
 
-### 2.2 核心英文术语速查（完全对齐 `041-tree.pptx` 原词，考场直译零卡壳）
+### 2.2 核心英文术语速查（完全对齐 `041-tree.pptx` 原词，覆盖 §0 全部英文词零悬空）
 | 英文原词 | 中文含义 | 考场题干常见问法 / 陷阱 |
 | --- | --- | --- |
+| **Preliminaries / Intuitions** | 预备知识 / 直观生活实例 | 课件以 **DNS**（域名系统）与 **XML/HTML DOM**（文档对象模型）引出树形层次 |
 | **Root / Subtree** | 根节点 / 子树 | `root` 无父节点；子树之间必须 disjoint（不相交） |
 | **Degree of a node / tree** | 节点的度 / 树的度 | `degree(node)` = 子树个数；`degree(tree)` = 所有节点度的最大值 |
 | **Parent / Child / Siblings** | 父节点 / 子节点 / 兄弟节点 | 同一父节点的子节点互称 `siblings` |
@@ -62,18 +75,24 @@
 | **Path / Length of path** | 路径 / 路径长度 | **边数（number of edges）**，不是节点数！ |
 | **Depth of $n_i$ / Height of $n_i$** | 深度 / 高度 | 课件口径：`depth(root) = 0`，`height(leaf) = 0`，`height(empty) = -1` |
 | **Ancestors / Descendants** | 祖先 / 后代 | 注意课件定义含自身（proper ancestor/descendant 才不含自身） |
+| **Multi-link / Generic List** | 多重链表表示 / 广义表表示 | Multi-link 节点大小随分支数变动；Generic List 如 `(A,(B,(E)),(C))` 用括号嵌套表示树 |
 | **Parent Representation** | 双亲表示法 | 结构体数组存 `(data, parent)`，找父 $O(1)$、找子 $O(N)$ |
 | **FirstChild-NextSibling Representation** | 孩子兄弟表示法（左孩子右兄弟） | 任意多叉树 $\leftrightarrow$ 二叉树的一一映射（根节点无右子树） |
+| **Array / Linked List Implementation** | 顺序数组实现 / 二叉链表实现 | 完全二叉树用 1-based 数组高效；斜树用数组浪费 $O(2^N)$ 空间 |
 | **Breadth-First Traversal (Level-order)** | 广度优先 / 层序遍历 | 用 **Queue** 实现，$\Theta(N)$，最坏空间 $O(N)$（最大层宽） |
 | **Depth-First Traversal (Backtracking)** | 深度优先遍历（回溯） | 含 `Pre-order`（先序）、`In-order`（中序）、`Post-order`（后序） |
+| **Directory Listing / Computing Size** | 目录列表打印 / 计算目录总大小 | 课件经典应用：打印缩进用 **Pre-order**（传 `depth+1`），算总大小用 **Post-order**（汇总子树返回值） |
 | **Full Binary Tree (Full BT)** | 满二叉树（课件口径！） | 课件 p.37：深度 $k$ 且恰好有 $2^{k+1}-1$ 个节点 |
 | **Complete Binary Tree (Complete BT)** | 完全二叉树 | 节点编号与深度 $k$ 的 Full BT 的 `1..n` 完全对应 |
 | **Expression Tree (Syntax Tree)** | 表达式树（语法树） | 叶子是操作数（operand），内部节点是运算符（operator） |
-| **Threaded Binary Tree (`ltag`/`rtag`)** | 线索二叉树 | `tag == 1 (True)` 表示线索（**thread**），`tag == 0 (False)` 表示孩子（**child**） |
-| **In-order Predecessor / Successor** | 中序前驱 / 中序后继 | 线索树查找前驱/后继的核心概念 |
-| **Binary Search Tree (BST)** | 二叉搜索树 / 二叉排序树 | **左子树所有键 < 根 < 右子树所有键**；**中序遍历必为严格升序** |
-| **Tail Recursion** | 尾递归 | 如 BST 的递归 `Find`，可直接改写为 `while` 迭代（空间 $O(1)$） |
+| **Iterative In-order (`goL`)** | 非递归（迭代）中序遍历（一路向左） | `goL` = `go Left`（沿左链一路压栈至最左下节点） |
+| **Threaded Binary Tree (`ltag`/`rtag`)** | 线索二叉树（左/右标志位） | `tag == 1 (True)` 表示线索（**thread**），`tag == 0 (False)` 表示孩子（**child**） |
+| **In-order Predecessor / Successor** | 中序前驱 / 中序后继 | `InThread`/`CreateThread` 建线索，`insert_right` 线索树右插 |
+| **Binary Search Tree (BST)** | 二叉搜索树 / 二叉排序树 | **distinct keys（互异关键字）**；**左子树所有键 < 根 < 右子树所有键**；中序必升序 |
+| **Tail Recursion / Iterative** | 尾递归 / 迭代 | 如 BST 递归 `Find` 末尾直接返回递归调用，可直接改 `while` 迭代（空间 $O(1)$） |
+| **`FindMin` / `FindMax` / `DeleteMin`** | 找最小 / 找最大 / 删除最小节点 | `DeleteMin`（课件 p.67）：一路向左找到最左下节点，并用其右子树顶替它 |
 | **Lazy Deletion** | 懒惰删除 | 节点加 deleted 标记位而不真正 `free`，删除少或频繁重插时高效 |
+| **Average-Case Analysis / Skewed Tree** | 平均情况分析 / 斜树（退化树） | 平衡插入 $h=O(\log N)$；有序插入退化成 **skewed tree（斜树）** $h=N-1$ |
 
 ---
 
@@ -128,9 +147,11 @@ typedef struct BiNode {
 } BiNode;
 ```
 
-#### 1) 递归三序遍历 + 经典衍生（Count / Height / Depth）
-- **自底向上汇总（先递归左右孩子，再算根） $\implies$ Post-order（后序）**：如 `Count`、`GetHeight`、`SizeDir`；
-- **自顶向下传参（先用父信息算自己，再传给孩子） $\implies$ Pre-order（先序）**：如 `ListDir(D, depth)`、`GetDepth`。
+#### 1) 递归三序遍历 + 经典衍生（Count / Height / Depth / Directory 应用，`041` p.30–32, 46）
+- **自底向上汇总（先递归左右孩子，再算根） $\implies$ Post-order（后序）**：
+  - `Count`（节点数）、`CountLeaves`（叶子数：仅叶子返 `1`，内部节点返回 `left + right` 不 `+1`）、`GetHeight`（树高）、**`Computing Directory Size`（Unix 计算目录总大小：先递归累加所有子目录/文件大小，最后加上自身大小返回给父目录）**；
+- **自顶向下传参（先用父信息算自己，再传给孩子） $\implies$ Pre-order（先序）**：
+  - **`Directory Listing`（Unix 目录列表打印：先按当前 `depth` 缩进打印自身，再把 `depth + 1` 传给子目录）**、`GetDepth`。
 
 ```c
 /* 1. 后序求树高（严格对齐课件口径：空树 height = -1，叶子 height = 0） */
@@ -379,9 +400,13 @@ BSTNode *bst_delete(BSTNode *t, int x) {
     return t;
 }
 ```
-> **平均性能与退化警告（`041` p.69）**：同样插入 `{1,2,3,4,5,6,7}`：
+> **补充：`DeleteMin`（删除最小节点，课件 p.67）与 `Lazy Deletion`（懒惰删除，p.68）**：
+> - `DeleteMin(T)`：若 `T->left == NULL`，说明 `T` 就是最小节点（它绝无左孩子，至多有右孩子），直接返回 `T->right` 顶替自己；否则递归 `T->left = DeleteMin(T->left); return T;`。
+> - `Lazy Deletion`：每个节点多存一个 `is_deleted` 标记，删除时仅置标记为真而不 `free`；若同一键之后频繁重新插入，只需把标记改回假，省去反复 `malloc/free`。
+>
+> **平均性能与退化警告（`Average-Case Analysis`，`041` p.69）**：同样插入 `{1,2,3,4,5,6,7}`：
 > - 按 `4, 2, 1, 3, 6, 5, 7` 插入 $\implies$ 满二叉树，$h = 2$，平均查找长度 $\text{ASL} = \frac{1\cdot 1 + 2\cdot 2 + 4\cdot 3}{7} = \frac{17}{7} \approx \mathbf{2.43}$；
-> - 按升序 `1, 2, 3, 4, 5, 6, 7` 插入 $\implies$ 退化右斜链表，$h = 6$，$\text{ASL} = \frac{1+2+\dots+7}{7} = \mathbf{4.0}$。
+> - 按升序 `1, 2, 3, 4, 5, 6, 7` 插入 $\implies$ 退化右斜树（**skewed tree**），$h = 6$，$\text{ASL} = \frac{1+2+\dots+7}{7} = \mathbf{4.0}$。
 
 ---
 

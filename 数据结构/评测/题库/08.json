@@ -1,0 +1,31 @@
+{
+  "title": "M4-08：AVL 树四种旋转、插入与平衡校验 ADT（harness 模式）",
+  "mode": "harness",
+  "solution": "../../03_核心代码/08_AVL树旋转与插入ADT.c",
+  "harness": "../驱动/08_driver.c",
+  "include_dirs": ["../驱动"],
+  "comparison": "tokens",
+  "timeout_seconds": 1.0,
+  "cases": [
+    {
+      "name": "单旋转 LL / RR（含 height 更新顺序校验）",
+      "input": "1\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "双旋转 LR / RL（孙节点上位与 height 校验）",
+      "input": "2\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "综合 4 旋序列与 1..100 升序防退化压测",
+      "input": "3\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "is_avl_balanced 校验（空树/合法/失衡/跨层非BST）",
+      "input": "4\n",
+      "expected": "PASS\n"
+    }
+  ]
+}

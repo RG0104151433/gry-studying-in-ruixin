@@ -1,5 +1,22 @@
 # Memory-R1
 
+## **研究结构**
+
+- 问题：LLM无状态 外部记忆靠启发式规则容易误删
+- 设计：Memory manager + Answer agent
+  - 规划任务
+  - PPO训练 GRPO训练 设计奖励信号
+- 实验：
+  - 原始实验
+    - 模型和数据库选择
+    - 确定指标和基准
+    - 第一步memory manager学习记忆库操作并进行微调
+    - 第二步answer agent根据奖励信号学习记忆蒸馏并进行微调
+  - 泛化和扩展性
+  - 消融实验
+- 结论和局限
+- 附录
+
 ## Abstract
 
 - 问题
@@ -10,33 +27,33 @@
     - 学习固定操作： ADD，UPDATE，DELETE，NOOP
   - Answer AGent
     - 根据有关输入进行推理和筛选相关的记忆
-  - 二者都根据结果导向的深度学习（outcome-driven RL）进行微调（fine tuned）（PPO、GRPO）
+  - 二者都根据结果导向的强化学习（outcome-driven RL）进行微调（fine tuned）（PPO、GRPO）
 
 ## 1 Introduction
 
 - 大模型的记忆受上下文长度限制，使得其在长对话或不断推进的项目中无法及时维护相关信息
-- Tensor Brain framework：有索引层和表征层的双层张量网络
-- 其他研究采用RAG，将检索到的记忆作为提示词交给大模型
-  - 可能使得检索返回的信息太多或太少影响输出结果
-  - 返回结果缺乏整理和优先级排序，使得大模型在大量有关无关信息间检索，容易被噪音误导
+  > - Tensor Brain framework：有索引层和表征层的双层张量网络
+  - 其他研究采用RAG，将检索到的记忆作为提示词交给大模型
+    - 可能使得检索返回的信息太多或太少影响输出结果
+    - 返回结果缺乏整理和优先级排序，使得大模型在大量有关无关信息间检索，容易被噪音误导
 - 记忆管理：决定对记住、更新和删除哪些内容
-  - 数据库CRUD型操作：create read update delete
+  > - 数据库CRUD型操作：create read update delete
   - Mem0：add update delete noop
     - 本文采取这种方法
   - 现有方案大多依靠 vanilla LLMs
     - 没有根据正确性的学习信号 —— 收养小狗对话
-- 监督学习帮助有限，每一条都给出标注不显示
+  > - 监督学习帮助有限，每一条都给出标注不显示
 - 根据一些现有研究，认为RL是“missing ingredient”
 - 两个特化的agent
   - memory manager
   - answer agent
     - memory distillation policy
-  - 都经过ppo grpo的微调
+    - 都经过ppo grpo的微调
 - 成果
-  - 仅使用152对问答对达到较高准确率
-  - 在locomo基准下……
-  - llama基座下，在三种测试下达到……
-  - *基准和测试标准的选择？~~与开源模型尺寸的关系在哪里讨论了？~~*
+  > - 仅使用152对问答对达到较高准确率
+  > - 在locomo基准下……
+  > - llama基座下，在三种测试下达到……
+  > - *基准和测试标准的选择？~~与开源模型尺寸的关系在哪里讨论了？~~*
 - 贡献总结为
   - memory-R1
   - 高效的微调策略
@@ -61,9 +78,8 @@
 - 针对的限于multi-session dialogue tasks
   - 每个dialogue包含多个sessions，每个sessions中有多个turns
   - 挑战：回答一个问题需要综合跨多组session的信息
-- 总结值得记住的信息，所谓RAG的一部分
-- memory manager使用四种操作维护并更新记忆状态
-- answer agent对检索到的记忆根据*distillation policy*过滤噪音并根据最相关信息进行推理
+- memory manager使用四种操作维护并更新记忆状态，总结值得记住的信息，作为RAG的一部分
+- answer agent对检索到的记忆根据distillation policy过滤噪音并根据最相关信息进行推理
 
 ### 对memory manager的RL微调
 
@@ -119,10 +135,8 @@
 
 ### generalization and scalability
 
-- 图表中包含了对qwen的不同尺寸模型结果的比较 —— scalability
-  - 折线、雷达图
-- 引入先前提及的另外两种标准，但是没有在其相关的数据集上训练过 —— generalizable
-- ——>附录F
+- 折线图中包含了对qwen的不同尺寸模型结果的比较 —— scalability
+- 雷达图中引入先前提及的另外两种基准，但是没有在其相关的数据集上训练过 —— generalization
 
 ### ablation study
 
@@ -141,14 +155,24 @@
     - GRPO初期提高的快
     - 最后趋于一致
   - 两个问题
-    - Llama模型50%左右掉下来是什么原因？
-    - GRPO早期的快速提高只说了"likelu due to"好像没有详细解释
+    - *Llama模型50步左右掉下来是什么原因？*
+    - *GRPO早期的快速提高只说了"likelu due to"好像没有详细解释*
 - reward design analysis
   - 根据J的奖励 vs 根据EM的奖励
   - 关于表格中结果的解释：J训练得到的回答更长、描述性个更强，在另外两种规则下被惩罚
   - 因为EM在三种标准下相对更平衡因此选择EM  <——> 刚才EM的问题
 - Comparison of Learned Memory Distillation and Reranking
   - 这一块是主要没太理解的地方
+  - （经询问AI）
+  - 传统业界做法是使用reranker重新打分
+  - 准确率和延迟的对比说明精度高且推理延迟低
+
+- **消融实验**
+  - 去掉memory manager / answer agent / memory distillation —— 模型全流程
+  - 更强模型的作用 —— memory manager
+  - 不同RL方法的对比 —— answer agent
+  - 奖励方法的对比与选取 —— answer agent
+  - 与reranker的对比 —— 对比传统做法
 
 ## 5 结论
 

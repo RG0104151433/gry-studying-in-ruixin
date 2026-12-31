@@ -85,8 +85,8 @@
 - 指定任务 $$(o, m′) ∼ πθ(· | x, Mold)$$ ：找出那种操作能够使得answeragent 的回答最准确
   - *a partially constructed memory bank*
   - *a new dialogue turn with information relevant to downstream QA*
-- PPO —— *为什么使用这两个，而没有采用DPO等？* 公式也看不懂就不写了
-- GRPO 也是一个看不懂的公式
+- PPO —— *为什么使用这两个，而没有采用DPO等？* 
+- GRPO
 - 设计奖励 —— outcome driven
   - 会根据这一次操作对后续回答的影响判断
   - 将此次操作更新给“frozen"的answeragent
@@ -99,7 +99,6 @@
 - 制定任务：通过记忆库在多轮对话中回答问题
   - *为什么选择60各candidate memory？有什么讲究吗*
 - PPO、GRPO *文中是说二者使用一样的权重吗？是出于什么理由*
-  - GRPO uses the same importance ratio as PPO
 - 设计奖励
   - 根据和标准答案的一致性决定奖励
   - *optimizing for intermediate steps是什么情况？会有什么表现？*

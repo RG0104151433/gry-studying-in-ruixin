@@ -2,29 +2,29 @@
 
 ## **研究结构**
 
-- 问题：LLM无状态 外部记忆靠启发式规则容易误删
-- 设计：Memory manager + Answer agent
-  - 规划任务
-  - PPO训练 GRPO训练 设计奖励信号
-- 实验：
-  - 原始实验
-    - 模型和数据库选择
-    - 确定指标和基准
-    - 第一步memory manager学习记忆库操作并进行微调
-    - 第二步answer agent根据奖励信号学习记忆蒸馏并进行微调
-  - 泛化和扩展性
-  - 消融实验
-- 结论和局限
-- 附录
+- **问题：LLM无状态 外部记忆靠启发式规则容易误删**
+- **设计：Memory manager + Answer agent**
+  - **规划任务**
+  - **PPO训练 GRPO训练 设计奖励信号**
+- **实验：**
+  - **原始实验**
+    - **模型和数据库选择**
+    - **确定指标和基准**
+    - **第一步memory manager学习记忆库操作并进行微调**
+    - **第二步answer agent根据奖励信号学习记忆蒸馏并进行微调**
+  - **泛化和扩展性**
+  - **消融实验**
+- **结论和局限**
+- **附录**
 
 ## Abstract
 
 - 问题
-  - 大模型*stateless* + 上下文长度限制推理
-  - 现有方案大多给大模型外置记忆库，但是大多是静态和启发性的，缺乏对记忆的学习机制
+  - **大模型stateless + 上下文长度限制推理**
+  - **现有方案大多给大模型外置记忆库，但是大多是静态和启发性的，缺乏对记忆的学习机制**
 - Memory-R1
   - Memory Manager
-    - 学习固定操作： ADD，UPDATE，DELETE，NOOP
+    - 学习固定操作： **ADD，UPDATE，DELETE，NOOP**
   - Answer AGent
     - 根据有关输入进行推理和筛选相关的记忆
   - 二者都根据结果导向的强化学习（outcome-driven RL）进行微调（fine tuned）（PPO、GRPO）
@@ -33,15 +33,14 @@
 
 - 大模型的记忆受上下文长度限制，使得其在长对话或不断推进的项目中无法及时维护相关信息
   > - Tensor Brain framework：有索引层和表征层的双层张量网络
-  - 其他研究采用RAG，将检索到的记忆作为提示词交给大模型
-    - 可能使得检索返回的信息太多或太少影响输出结果
-    - 返回结果缺乏整理和优先级排序，使得大模型在大量有关无关信息间检索，容易被噪音误导
+  > - 其他研究采用RAG，将检索到的记忆作为提示词交给大模型
+    >> - 可能使得检索返回的信息太多或太少影响输出结果
+    >> - 返回结果缺乏整理和优先级排序，使得大模型在大量有关无关信息间检索，容易被噪音误导
 - 记忆管理：决定对记住、更新和删除哪些内容
   > - 数据库CRUD型操作：create read update delete
-  - Mem0：add update delete noop
-    - 本文采取这种方法
-  - 现有方案大多依靠 vanilla LLMs
-    - 没有根据正确性的学习信号 —— 收养小狗对话
+  > - Mem0：add update delete noop —— 本文采取这种方法
+  > - 现有方案大多依靠 vanilla LLMs
+    >> - 没有根据正确性的学习信号 —— 收养小狗对话
   > - 监督学习帮助有限，每一条都给出标注不显示
 - 根据一些现有研究，认为RL是“missing ingredient”
 - 两个特化的agent
@@ -53,11 +52,11 @@
   > - 仅使用152对问答对达到较高准确率
   > - 在locomo基准下……
   > - llama基座下，在三种测试下达到……
-  > - *基准和测试标准的选择？~~与开源模型尺寸的关系在哪里讨论了？~~*
-- 贡献总结为
-  - memory-R1
-  - 高效的微调策略
-  - 一个深度的RL选择、模型尺寸、记忆设计的分析
+  > - *~~基准和测试标准的选择？与开源模型尺寸的关系在哪里讨论了？~~*
+- **贡献总结为**
+  - **memory-R1**
+  - **高效的微调策略**
+  - **一个深度的RL选择、模型尺寸、记忆设计的分析**
 
 ## 2 Realated Work
 
@@ -86,9 +85,7 @@
 - 指定任务 $$(o, m′) ∼ πθ(· | x, Mold)$$ ：找出那种操作能够使得answeragent 的回答最准确
   - *a partially constructed memory bank*
   - *a new dialogue turn with information relevant to downstream QA*
-- PPO —— *为什么使用这两个，而没有采用DPO等？*
-  - *问题：（问的ai）PPO似乎在大模型中更常用于RLHF，但是前面自己说了RLHF的实现不现实*
-  - 反正公式也看不懂就不写了
+- PPO —— *为什么使用这两个，而没有采用DPO等？* 公式也看不懂就不写了
 - GRPO 也是一个看不懂的公式
 - 设计奖励 —— outcome driven
   - 会根据这一次操作对后续回答的影响判断
@@ -145,9 +142,9 @@
   - 每幅图左至右分别是三种标准下的分数
   - 每种标准下，分别对比没有训练的和用PPO/GRPO训练的结果
 - 然后就是三个方面分别说明图表
-  - outcome-driven RL enables more effective memory operations than scripted control
-  - reward-driven fine-tuning enhances answer quality beyond static retrieval
-  - filtering irrelevant memories reduces noise and improves reasoning
+  > outcome-driven RL enables more effective memory operations than scripted control
+  > reward-driven fine-tuning enhances answer quality beyond static retrieval
+  > filtering irrelevant memories reduces noise and improves reasoning
 - memory manager 能力和回答提升的关系
   - 同样的三个标准三种训练，但是memory manager使用不同的模型
 - RL policy
@@ -220,4 +217,3 @@
   - 结论：没有引入不可接受的推理开销
     - 记忆操作和检索在各个条件下基本稳定，answer agent差别较大，说明GRPO鼓励更精简高效的推理
   - 准确率与延迟的关联
-    - （分析一番，意思就是又快又准）

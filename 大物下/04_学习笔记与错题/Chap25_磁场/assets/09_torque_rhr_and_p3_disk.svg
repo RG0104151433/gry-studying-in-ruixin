@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 375" width="880" height="375" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif">
+<rect width="880" height="375" fill="#ffffff"/>
+<rect x="14" y="14" width="424" height="347" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="226" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">已知 p_m 与 B：两步右手定则定“怎么转”与“τ 方向”</text>
+<polygon points="48,208 118,142 308,142 238,208" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="58" y="200" font-size="11" fill="#3b82f6">p_m 与 B 共面</text>
+<circle cx="152" cy="178" r="3.5" fill="#0f172a"/>
+<line x1="152.0" y1="178.0" x2="243.1" y2="191.0" stroke="#15803d" stroke-width="3.0"/><polygon points="250.0,192.0 239.6,194.1 240.6,187.1" fill="#15803d"/>
+<text x="256" y="197" font-size="14" font-weight="700" fill="#15803d">p_m</text>
+<line x1="152.0" y1="178.0" x2="227.4" y2="150.4" stroke="#2563eb" stroke-width="3.0"/><polygon points="234.0,148.0 225.8,154.7 223.4,148.1" fill="#2563eb"/>
+<text x="240" y="150" font-size="14" font-weight="700" font-style="italic" fill="#2563eb">B</text>
+<path d="M 206 186 A 54 34 0 0 0 198 161" fill="none" stroke="#ea580c" stroke-width="2.6"/>
+<line x1="204.0" y1="169.0" x2="200.4" y2="164.4" stroke="#ea580c" stroke-width="2.4"/><polygon points="197.0,160.0 203.9,164.8 199.9,167.8" fill="#ea580c"/>
+<text x="214" y="175" font-size="12" font-weight="700" fill="#ea580c">θ（短角追赶）</text>
+<line x1="152.0" y1="178.0" x2="152.0" y2="79.7" stroke="#dc2626" stroke-width="3.2"/><polygon points="152.0,72.0 155.5,83.0 148.5,83.0" fill="#dc2626"/>
+<text x="162" y="84" font-size="14" font-weight="700" fill="#dc2626">τ = p_m × B（右手大拇指）</text>
+<polyline points="152,164 166,166 166,180" fill="none" stroke="#64748b" stroke-width="1.2"/>
+<rect x="28" y="224" width="396" height="124" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="42" y="246" font-size="12" font-weight="700" fill="#ea580c">第 1 步（看线圈实际怎么转）：</text>
+<text x="54" y="264" font-size="12" fill="#334155">把 p_m 想成焊在线圈上的手柄，沿短角 θ 扭向 B 即为真实转向！</text>
+<text x="42" y="288" font-size="12" font-weight="700" fill="#dc2626">第 2 步（定力矩矢量 τ 方向）：</text>
+<text x="54" y="306" font-size="12" fill="#334155">右手四指先指 p_m，再沿短角弯向 B → 大拇指即 τ 方向。</text>
+<text x="40" y="330" font-size="10.5" font-weight="700" fill="#1e40af">速验：Quiz 4(p_m⊗→B右⇒τ向下)；P3(p_m+x→B+y⇒τ出纸面⊙)</text>
+<rect x="452" y="14" width="414" height="347" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="659" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">C2(I) 真题 P3 立体原图：x 轴垂直于盘面！</text>
+<ellipse cx="570" cy="162" rx="34" ry="76" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+<ellipse cx="576" cy="162" rx="34" ry="76" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+<ellipse cx="576" cy="162" rx="21" ry="48" fill="none" stroke="#ea580c" stroke-width="6" opacity="0.82"/>
+<circle cx="576" cy="162" r="3.2" fill="#0f172a"/>
+<text x="560" y="177" font-size="12" font-weight="700" font-style="italic" fill="#0f172a">O</text>
+<line x1="504" y1="162" x2="542" y2="162" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+<line x1="576.0" y1="162.0" x2="721.7" y2="162.0" stroke="#0f172a" stroke-width="2.4"/><polygon points="728.0,162.0 719.0,165.0 719.0,159.0" fill="#0f172a"/>
+<text x="734" y="167" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">x（垂直盘面）</text>
+<line x1="576.0" y1="162.0" x2="669.0" y2="162.0" stroke="#15803d" stroke-width="3.2"/><polygon points="676.0,162.0 666.0,165.5 666.0,158.5" fill="#15803d"/>
+<text x="652" y="182" font-size="13" font-weight="700" fill="#15803d">p_m (+x)</text>
+<line x1="654.0" y1="154.0" x2="654.0" y2="75.0" stroke="#2563eb" stroke-width="2.8"/><polygon points="654.0,68.0 657.5,78.0 650.5,78.0" fill="#2563eb"/>
+<text x="664" y="84" font-size="14" font-weight="700" font-style="italic" fill="#2563eb">B (+y)</text>
+<g transform="translate(716,118)"><circle r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><circle r="3" fill="#dc2626"/></g>
+<text x="732" y="122" font-size="12" font-weight="700" fill="#dc2626">τ (+z ⊙)</text>
+<text x="716" y="140" font-size="11" fill="#dc2626">p_m × B</text>
+<line x1="576.0" y1="162.0" x2="555.7" y2="106.6" stroke="#0284c7" stroke-width="1.5"/><polygon points="554.0,102.0 558.3,107.9 554.5,109.3" fill="#0284c7"/>
+<text x="574" y="114" font-size="12" font-weight="700" font-style="italic" fill="#0284c7">R</text>
+<text x="576" y="220" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">Q</text>
+<path d="M 548 86 Q 512 104 510 144" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+<line x1="511.0" y1="134.0" x2="510.4" y2="143.4" stroke="#0f172a" stroke-width="2.2"/><polygon points="510.0,149.0 508.0,140.9 513.0,141.2" fill="#0f172a"/>
+<text x="488" y="152" font-size="15" font-weight="700" font-style="italic" fill="#0f172a">ω</text>
+<text x="462" y="186" font-size="11" fill="#475569">从+x看逆时针</text>
+<text x="512" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">同心薄圆环 (r, dr)</text>
+<rect x="466" y="264" width="386" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="480" y="285" font-size="12" font-weight="700" fill="#15803d">• 真题 P3（x 轴垂直盘面，盘在 yz 平面内）：</text>
+<text x="492" y="303" font-size="11" fill="#334155">切 1D 同心薄圆环 dq = (Q/πR²)·2πr dr ⇒ p_m = ¼ QωR²</text>
+<text x="480" y="324" font-size="12" font-weight="700" fill="#7e22ce">• 延伸对照（若真的绕盘内直径轴像硬币翻转）：</text>
+<text x="492" y="341" font-size="11" fill="#334155">需按距轴垂直距离 y 积分，结果 p_m = (Q/2M)I_径 ω = ⅛ QωR²（减半）</text>
+</svg>

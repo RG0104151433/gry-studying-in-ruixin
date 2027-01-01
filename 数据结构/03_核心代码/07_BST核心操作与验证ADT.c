@@ -35,21 +35,56 @@
 
 BSTNode *bst_insert(BSTNode *root, int key) {
     /* TODO: 补全 BST 插入（重复键忽略） */
-    
-    return NULL;
+    if (root == NULL) {
+        BSTNode* t = (BSTNode*)malloc(sizeof(BSTNode));
+        t->key = key;
+        t->left = t->right = NULL;
+        return t;
+    }
+    else if (root->key > key) root->left = bst_insert(root->left, key);
+    else if (root->key < key) root->right = bst_insert(root->right, key);
+    return root;
 }
 
 BSTNode *bst_find(BSTNode *root, int key) {
     /* TODO: 补全 BST 查找（迭代或尾递归均可，未找到返回 NULL） */
-    return NULL;
+    BSTNode* cur = root;
+    while (cur != NULL && cur->key !=key) {
+        if (cur->key > key) cur = cur->left;
+        else if (cur->key < key) cur = cur->right;
+    }
+    return cur;
 }
 
 BSTNode *bst_delete(BSTNode *root, int key) {
     /* TODO: 补全 BST 删除（叶子 / 度1 / 度2） */
-    return NULL;
+    if (root == NULL) return NULL;
+    if (key < root->key) {
+        root->left = bst_delete(root->left, key);
+    } else if (key > root->key) {
+        root->right = bst_delete(root->right, key);
+    } else if (root->left != NULL && root->right != NULL) {
+        BSTNode *succ = root->right;
+        while (succ->left != NULL) succ = succ->left;
+        root->key = succ->key;
+        root->right = bst_delete(root->right, succ->key);
+    } else {
+        BSTNode *tmp = root;
+        root = (root->left != NULL) ? root->left : root->right;
+        free(tmp);
+    }
+    return root;
 }
 
 int is_valid_bst(const BSTNode *root) {
     /* TODO: 全局验证严格 BST 不变量（空树返回 1，注意跨层反例与 INT 极值） */
-    return 0;
+    if (root == NULL) return 1;
+    BSTNode* l = root->left;
+    BSTNode* r = root->right;
+    if (l != NULL) while (l->right != NULL) l = l->right;
+    if (r != NULL) while (r->left != NULL) r = r->left;
+    int lt = l == NULL ? INT_MIN : l->key, rt = r == NULL ? INT_MAX : r->key, ct = root->key;
+    if (l != NULL && l->key >= root->key) return 0;
+    if (r != NULL && r->key <= root->key) return 0;
+    return is_valid_bst(root->left) + is_valid_bst(root->right) == 2 ? 1 : 0;
 }

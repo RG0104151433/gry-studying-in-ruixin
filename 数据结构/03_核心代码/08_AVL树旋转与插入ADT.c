@@ -101,6 +101,7 @@ AvlNode *avl_insert(AvlNode *root, int key) {
 
 int is_avl_balanced(const AvlNode *root) {
     /* TODO: 校验严格 BST 有序性 + 任意节点 |h_L - h_R| <= 1（空树返回 1） */
+    if (root == NULL) return 1;
     int hl = avl_height(root->left);
     int hr = avl_height(root->right);
     if (hl - hr < -1 || hl - hr > 1) return 0;

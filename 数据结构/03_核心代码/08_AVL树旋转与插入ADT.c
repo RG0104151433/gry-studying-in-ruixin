@@ -38,27 +38,81 @@
 #include <limits.h>
 #include <stdlib.h>
 
+static int Max(int a, int b) { return a > b ? a : b; }
+
 int avl_height(const AvlNode *p) {
     /* TODO: p == NULL 返回 -1，否则返回 p->height */
-    return -1;
+    if (p == NULL) return -1;
+    else return p->height;
 }
 
 AvlNode *rotate_right(AvlNode *f) {
     /* TODO: LL 单旋（SingleRotateWithLeft），注意先更新 f 再更新新根高度 */
-    return f;
+    AvlNode* l = f->left;
+    f->left = l->right;
+    l->right = f;
+    f->height = Max(avl_height(f->left), avl_height(f->right)) + 1;
+    l->height = Max(avl_height(l->left), avl_height(l->right)) + 1;
+    return l;
 }
 
 AvlNode *rotate_left(AvlNode *f) {
     /* TODO: RR 单旋（SingleRotateWithRight），注意先更新 f 再更新新根高度 */
-    return f;
+    AvlNode* r = f->right;
+    f->right = r->left;
+    r->left = f;
+    f->height = Max(avl_height(f->left), avl_height(f->right)) + 1;
+    r->height = Max(avl_height(r->left), avl_height(r->right)) + 1;
+    return r;
 }
 
 AvlNode *avl_insert(AvlNode *root, int key) {
     /* TODO: 递归插入 + LL/LR/RR/RL 四种失衡修复 + 更新 height */
+    if (root == NULL) {
+        root = (AvlNode*) malloc(sizeof(AvlNode));
+        root->height = 0;
+        root->left = root->right = NULL;
+        root->key = key;
+    }
+    else if (key < root->key) {
+        root->left = avl_insert(root->left, key);
+        int bf = avl_height(root->left) - avl_height(root->right);
+        if (bf < -1 || bf > 1) {
+            if (key < root->left->key) root = rotate_right(root);
+            else {
+                root->left = rotate_left(root->left);
+                root = rotate_right(root);
+            }
+        }
+    }
+    else if (key > root->key) {
+        root->right = avl_insert(root->right, key);
+        if (avl_height(root->right) - avl_height(root->left) == 2) {
+            if (key > root->right->key) root = rotate_left(root);
+            else {
+                root->right = rotate_right(root->right);
+                root = rotate_left(root);
+            }
+        }
+    }
+    root->height = Max(avl_height(root->right), avl_height(root->left)) + 1;
     return root;
 }
 
 int is_avl_balanced(const AvlNode *root) {
     /* TODO: 校验严格 BST 有序性 + 任意节点 |h_L - h_R| <= 1（空树返回 1） */
-    return 0;
+    int hl = avl_height(root->left);
+    int hr = avl_height(root->right);
+    if (hl - hr < -1 || hl - hr > 1) return 0;
+    if (root->left != NULL) {
+        AvlNode* l = root->left;
+        while (l->right) l = l->right;
+        if (l->key >= root->key) return 0;
+    }
+    if (root->right != NULL) {
+        AvlNode* r = root->right;
+        while (r->left) r = r->left;
+        if (r->key <= root->key) return 0;
+    }
+    return is_avl_balanced(root->left) + is_avl_balanced(root->right) == 2 ? 1 : 0;
 }

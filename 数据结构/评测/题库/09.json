@@ -1,0 +1,31 @@
+{
+  "title": "M5-09：1-based 二叉小顶堆与优先队列 ADT（harness 模式）",
+  "mode": "harness",
+  "solution": "../../03_核心代码/09_二叉堆与优先队列ADT.c",
+  "harness": "../驱动/09_driver.c",
+  "include_dirs": ["../驱动"],
+  "comparison": "tokens",
+  "timeout_seconds": 1.0,
+  "cases": [
+    {
+      "name": "heap_init 哨兵与 heap_insert 挖洞上滤（含满堆边界）",
+      "input": "1\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "heap_delete_min 挖洞下滤（含空堆与单左孩子边界）",
+      "input": "2\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "heap_build Floyd 线性建堆（校内原题精确校验 + 10万降序压测）",
+      "input": "3\n",
+      "expected": "PASS\n"
+    },
+    {
+      "name": "heap_decrease_key 降权上滤校验",
+      "input": "4\n",
+      "expected": "PASS\n"
+    }
+  ]
+}
